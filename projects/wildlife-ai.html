@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wildlife AI · Sujay Kamuni</title>
+  <meta name="description" content="Wildlife AI: a YOLO26x animal detector trained on 10 species, with a Flask web interface and live Raspberry Pi camera streaming.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">SK</span>Sujay Kamuni</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#ask">Ask my robot</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm btn-resume" href="../assets/resume/Sujay_Kamuni_Resume.pdf" download>Résumé</a>
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+      <button class="icon-btn menu-btn" data-menu aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="project-hero">
+    <div class="container">
+      <div class="crumbs"><a href="../index.html#work">Work</a> / Wildlife AI</div>
+      <div class="eyebrow">Computer vision</div>
+      <h1>Wildlife AI: spotting animals in real time</h1>
+      <p class="lead">An object detector for wildlife monitoring. A YOLO26x model fine-tuned on 10 species, served through a Flask web app, and able to run detection on a live Raspberry Pi camera stream.</p>
+      <div class="facts">
+        <div class="fact"><div class="k">Year</div><div class="v">2026</div></div>
+        <div class="fact"><div class="k">Model</div><div class="v">YOLO26x</div></div>
+        <div class="fact"><div class="k">Classes</div><div class="v">10 species</div></div>
+        <div class="fact"><div class="k">Stack</div><div class="v">Ultralytics · Flask · Raspberry Pi</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="container">
+      <div class="stats">
+        <div class="stat reveal"><div class="v">96.9%</div><div class="k">mAP@50</div></div>
+        <div class="stat reveal"><div class="v">90.8%</div><div class="k">mAP@50-95</div></div>
+        <div class="stat reveal"><div class="v">97.0%</div><div class="k">Precision</div></div>
+        <div class="stat reveal"><div class="v">93.8%</div><div class="k">Recall</div></div>
+      </div>
+      <p class="caption">Validation metrics after 100 epochs, from the training run's results.csv.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Compare</div>
+          <h2>Ground truth vs. what the model sees</h2>
+        </div>
+        <p>Real validation batches from training. Switch between the hand-labelled boxes and the model's predictions to see how closely they match.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-bar">
+          <div class="seg" id="wlView" role="group" aria-label="View">
+            <button type="button" data-view="labels" aria-pressed="false">Ground truth</button>
+            <button type="button" data-view="pred" aria-pressed="true">Model predictions</button>
+          </div>
+          <div class="seg" id="wlBatch" role="group" aria-label="Validation batch">
+            <button type="button" data-batch="0" aria-pressed="true">Batch 1</button>
+            <button type="button" data-batch="1" aria-pressed="false">Batch 2</button>
+            <button type="button" data-batch="2" aria-pressed="false">Batch 3</button>
+          </div>
+        </div>
+        <div class="compare-wrap">
+          <div class="compare-view" id="wlCompare">
+            <img id="wlLabels" class="hidden" src="../assets/img/wildlife-val0-labels.jpg" alt="Validation images with hand-labelled boxes">
+            <img id="wlPred" src="../assets/img/wildlife-val0-pred.jpg" alt="The same images with boxes predicted by YOLO26x, with confidence scores">
+          </div>
+        </div>
+        <div class="demo-foot">
+          <div class="readout"><span>VIEW <b id="wlViewLabel">PREDICTIONS</b></span><span>Predictions show class and confidence on each box</span></div>
+          <span class="demo-note">Press <span class="mono">G</span> to flip views</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <div class="eyebrow">Model choice</div>
+        <h2>Why the extra-large model</h2>
+        <p class="muted" style="margin-top:16px">A nano model was trained as a baseline for edge devices. The extra-large model scores about 29 points higher on mAP@50, so it runs the web inference, while the nano model is exported to NCNN for ARM boards.</p>
+      </div>
+      <div class="compare" style="padding-top:8px">
+        <div class="col-title" style="margin-bottom:4px">mAP@50</div>
+        <div class="compare-row"><span>YOLO26x</span><div class="bar"><span style="width:96.86%"></span></div><span class="n">96.9%</span></div>
+        <div class="compare-row"><span>YOLO26n</span><div class="bar alt"><span style="width:67.53%"></span></div><span class="n">67.5%</span></div>
+        <div class="col-title" style="margin:16px 0 4px">mAP@50-95</div>
+        <div class="compare-row"><span>YOLO26x</span><div class="bar"><span style="width:90.83%"></span></div><span class="n">90.8%</span></div>
+        <div class="compare-row"><span>YOLO26n</span><div class="bar alt"><span style="width:59.10%"></span></div><span class="n">59.1%</span></div>
+        <div class="col-title" style="margin:16px 0 4px">Recall</div>
+        <div class="compare-row"><span>YOLO26x</span><div class="bar"><span style="width:93.84%"></span></div><span class="n">93.8%</span></div>
+        <div class="compare-row"><span>YOLO26n</span><div class="bar alt"><span style="width:67.71%"></span></div><span class="n">67.7%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Pipeline</div>
+          <h2>From dataset to live camera</h2>
+        </div>
+      </div>
+      <div class="steps four">
+        <div class="step reveal"><h4>Curate</h4><p>An 80-class animal dataset was narrowed to 10 well-balanced species, with a preprocessing script that builds the train and validation splits.</p></div>
+        <div class="step reveal"><h4>Train</h4><p>YOLO26x fine-tuned for up to 100 epochs with mixed precision, mosaic augmentation, and early stopping.</p></div>
+        <div class="step reveal"><h4>Serve</h4><p>A Flask API and web interface run inference on uploaded images and draw the detections.</p></div>
+        <div class="step reveal"><h4>Stream</h4><p>A Raspberry Pi camera streams video over the local network, and frames are run through the detector live.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <div class="eyebrow">What I built</div>
+        <h2>The full detection system</h2>
+        <ul class="built" style="margin-top:20px">
+          <li>Dataset preprocessing that turns the full dataset into a focused 10-species training set.</li>
+          <li>Training runs for an extra-large model and a nano baseline, with metrics compared side by side.</li>
+          <li>A Flask web app for image inference, and a stream receiver for live Raspberry Pi detection.</li>
+          <li>An NCNN export of the nano model for edge deployment on ARM devices.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-title">Stack</div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Ultralytics YOLO</span><span class="chip">PyTorch</span><span class="chip">OpenCV</span><span class="chip">Flask</span><span class="chip">Raspberry Pi</span><span class="chip">NCNN</span></div>
+        <div class="col-title" style="margin-top:32px">Skills shown</div>
+        <div class="chips"><span class="chip">Object detection</span><span class="chip">Model evaluation</span><span class="chip">Edge deployment</span><span class="chip">Video streaming</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;border-top:0">
+    <div class="container">
+      <a class="next-project" href="kisanai.html">
+        <div><div class="k">Next project</div><h3>KisanAI: a voice assistant for farmers</h3></div>
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year></span> Sujay Kamuni · Mumbai</span>
+    <div class="footer-links">
+      <a href="mailto:kamunisujay@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/sujay-kamuni-855878271/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/SujayKamuni" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js"></script>
+<script>
+  (function () {
+    const L = document.getElementById("wlLabels"), P = document.getElementById("wlPred"), lab = document.getElementById("wlViewLabel");
+    let view = "pred", batch = 0;
+    function render() {
+      L.src = "../assets/img/wildlife-val" + batch + "-labels.jpg";
+      P.src = "../assets/img/wildlife-val" + batch + "-pred.jpg";
+      L.classList.toggle("hidden", view !== "labels");
+      P.classList.toggle("hidden", view !== "pred");
+      lab.textContent = view === "pred" ? "PREDICTIONS" : "GROUND TRUTH";
+      document.querySelectorAll("#wlView button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+      document.querySelectorAll("#wlBatch button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.batch === batch)));
+    }
+    document.querySelectorAll("#wlView button").forEach((b) => b.addEventListener("click", () => { view = b.dataset.view; render(); }));
+    document.querySelectorAll("#wlBatch button").forEach((b) => b.addEventListener("click", () => { batch = +b.dataset.batch; render(); }));
+    document.addEventListener("keydown", (e) => {
+      if (e.key.toLowerCase() === "g" && !e.target.closest("input, textarea")) { view = view === "pred" ? "labels" : "pred"; render(); }
+    });
+    [0, 1, 2].forEach((i) => { ["labels", "pred"].forEach((k) => { const im = new Image(); im.src = "../assets/img/wildlife-val" + i + "-" + k + ".jpg"; }); });
+  })();
+</script>
+</body>
+</html>

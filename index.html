@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sujay Kamuni · Robotics and AI engineer</title>
+  <meta name="description" content="Sujay Kamuni builds robots, AI systems, and VR/AR experiences. B.Tech in Robotics and AI at KJ Somaiya College of Engineering, Mumbai.">
+  <meta property="og:title" content="Sujay Kamuni · Robotics and AI engineer">
+  <meta property="og:description" content="Robots, AI systems, and VR/AR experiences, from custom racing AI to laser-cut 3D printing.">
+  <meta property="og:image" content="assets/img/f1-cockpit.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top"><span class="brand-mark">SK</span>Sujay Kamuni</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#ask">Ask my robot</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm btn-resume" href="assets/resume/Sujay_Kamuni_Resume.pdf" download>Résumé</a>
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+      <button class="icon-btn menu-btn" data-menu aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Robotics · AI · XR</div>
+        <h1>I build machines that <em>see</em>, <em>decide</em>, and <em>move</em>.</h1>
+        <p class="lead">Robotics and AI engineer from Mumbai. I work across autonomous behaviour, computer vision, and VR/AR, from a racing AI built from scratch to a laser-cutting 3D printer driven by a genetic algorithm.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#work">See my work</a>
+          <a class="btn" href="#ask">Ask my robot</a>
+        </div>
+        <div class="hero-meta">
+          <span><span class="status-dot" aria-hidden="true"></span>B.Tech Robotics and AI, KJ Somaiya · 2027</span>
+          <span>Unity · ROS 2 · PyTorch · ESP32</span>
+        </div>
+      </div>
+      <div class="hero-pad" id="heroPad" aria-hidden="true">
+        <div class="readout">
+          <span>DRONE <b id="droneState">HOVER</b></span>
+          <span>ALT <b id="droneAlt">1.2 m</b></span>
+          <span class="drone-hint">Move your cursor here</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">About</div>
+          <h2>Experience and education</h2>
+        </div>
+        <a class="btn" href="assets/resume/Sujay_Kamuni_Resume.pdf" download>Download résumé</a>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="col-title">Experience</div>
+          <ul class="timeline">
+            <li class="reveal">
+              <div class="when">12/2024 – 01/2025</div>
+              <h4>Research intern, drone technology</h4>
+              <div class="where">Indian Institute of Technology Bombay</div>
+              <ul>
+                <li>Researched UAV powertrain components.</li>
+                <li>Built a current-sensing system for engine start detection.</li>
+                <li>Developed and tested motor control systems on microcontrollers.</li>
+              </ul>
+            </li>
+            <li class="reveal">
+              <div class="when">06/2023 – 07/2023</div>
+              <h4>Game development intern</h4>
+              <div class="where">Parallax Labs</div>
+              <ul>
+                <li>Worked on several Unity game projects.</li>
+                <li>Implemented and refined gameplay mechanics with the team.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-title">Education</div>
+          <ul class="timeline">
+            <li class="reveal">
+              <div class="when">2024 – 2027 (expected)</div>
+              <h4>B.Tech in Robotics and Artificial Intelligence</h4>
+              <div class="where">KJ Somaiya College of Engineering, Mumbai</div>
+            </li>
+            <li class="reveal">
+              <div class="when">2021 – 2024</div>
+              <h4>Diploma in Automation and Robotics</h4>
+              <div class="where">Vivekanand Education Society's Polytechnic, Mumbai</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:72px">
+        <div class="col-title">Skills</div>
+        <div class="skills">
+          <div class="skill-group reveal"><h4>Robotics</h4><div class="chips"><span class="chip">ROS 2</span><span class="chip">Gazebo</span><span class="chip">Navigation2</span><span class="chip">SLAM</span><span class="chip">Path planning</span></div></div>
+          <div class="skill-group reveal"><h4>AI and ML</h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">YOLO</span><span class="chip">RAG</span><span class="chip">Genetic algorithms</span></div></div>
+          <div class="skill-group reveal"><h4>XR and games</h4><div class="chips"><span class="chip">Unity</span><span class="chip">Unreal</span><span class="chip">XR Toolkit</span><span class="chip">AR Foundation</span><span class="chip">Photon</span></div></div>
+          <div class="skill-group reveal"><h4>Embedded</h4><div class="chips"><span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip">Raspberry Pi Pico</span><span class="chip">MicroPython</span></div></div>
+          <div class="skill-group reveal"><h4>Languages</h4><div class="chips"><span class="chip">Python</span><span class="chip">C#</span><span class="chip">C++</span><span class="chip">C</span><span class="chip">JavaScript</span></div></div>
+          <div class="skill-group reveal"><h4>Tools</h4><div class="chips"><span class="chip">Git</span><span class="chip">OpenCV</span><span class="chip">Blender</span><span class="chip">PyQt6</span><span class="chip">Flask</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected work -->
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Selected work</div>
+          <h2>Five projects, each with a live demo or real footage</h2>
+        </div>
+        <p>Each page shows what the system actually does, using the real output, footage, or logic behind it.</p>
+      </div>
+
+      <div class="work-grid">
+        <a class="card featured reveal" href="projects/vr-f1.html">
+          <div class="card-media" data-preview>
+            <img src="assets/img/f1-cockpit.jpg" alt="Cockpit view of the VR Formula 1 car racing an AI opponent" loading="lazy">
+            <video muted loop playsinline preload="none" data-src="assets/media/f1-cockpit.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>VR · Game AI</span><span>2025</span></div>
+            <h3>VR Formula 1 with a custom AI driver</h3>
+            <p>An AI opponent that steers, throttles, and brakes along a spline racing line with no pre-made animations, running standalone on Meta Quest 3.</p>
+            <div class="chips" style="margin-bottom:16px"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Quest 3</span></div>
+            <span class="card-link">Drive the AI yourself <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card reveal" href="projects/optilam.html">
+          <div class="card-media" data-preview>
+            <img src="assets/img/optilam-machine.jpg" alt="OptiLAM machine laminating laser-cut layers" loading="lazy">
+            <video muted loop playsinline preload="none" data-src="assets/media/optilam-machine.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>Manufacturing · Optimisation</span><span>2026 · ongoing</span></div>
+            <h3>OptiLAM: laser-cut 3D printing</h3>
+            <p>A desktop app that nests sliced layers with a genetic algorithm, generates machine code, and drives the laser through EzCad2.</p>
+            <span class="card-link">Watch the GA nest layers<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card reveal" href="projects/wildlife-ai.html">
+          <div class="card-media">
+            <img src="assets/img/wildlife-val0-pred.jpg" alt="Wildlife detections drawn by the YOLO model" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>Computer vision</span><span>2026</span></div>
+            <h3>Wildlife AI: real-time animal detection</h3>
+            <p>A YOLO26x detector trained on 10 species, reaching 96.9% mAP@50, with a web interface and live Raspberry Pi camera streaming.</p>
+            <span class="card-link">Compare predictions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card reveal" href="projects/kisanai.html">
+          <div class="card-media">
+            <div class="flow" aria-hidden="true">
+              <div class="flow-node">Voice<small>EN · HI · MR</small></div><span class="flow-arrow">→</span>
+              <div class="flow-node">BM25<small>~9k docs</small></div><span class="flow-arrow">→</span>
+              <div class="flow-node">Llama 3<small>Ollama</small></div><span class="flow-arrow">→</span>
+              <div class="flow-node">Speech<small>gTTS</small></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>Generative AI · RAG</span><span>2026</span></div>
+            <h3>KisanAI: a voice assistant for farmers</h3>
+            <p>Farmers speak in English, Hindi, or Marathi and get spoken advice grounded in about 9,000 agricultural documents.</p>
+            <span class="card-link">Try the language detector <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card reveal" href="projects/vrats.html">
+          <div class="card-media" data-preview>
+            <img src="assets/img/vrats.jpg" alt="Shooting range in the VR army training simulator" loading="lazy">
+            <video muted loop playsinline preload="none" data-src="assets/media/vrats.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>VR · Simulation</span><span>2023</span></div>
+            <h3>VRATS: VR army training simulator</h3>
+            <p>A marksmanship trainer with static, random, and moving target modes, real-time hit detection, and scoring.</p>
+            <span class="card-link">See the training modes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- More projects -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">More projects</div>
+          <h2>Experiments across XR, vision, and AI</h2>
+        </div>
+        <p>Hover a card to play its clip.</p>
+      </div>
+
+      <div class="more-grid">
+        <article class="card reveal">
+          <div class="card-media">
+            <div class="light-demo">
+              <div class="bulb" id="bulb" aria-hidden="true"></div>
+              <div class="light-controls">
+                <label class="sr-only" for="lightSlider">Brightness</label>
+                <input id="lightSlider" type="range" min="0" max="100" value="64" style="flex:1;accent-color:var(--sand)">
+                <span class="readout"><span>UDP → <b id="lightVal">64%</b></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>Mixed reality · IoT</span><span>2023</span></div>
+            <h3>MR light controller</h3>
+            <p>A virtual slider anchored over a real LED. Moving it in the headset sends brightness over UDP and Wi-Fi to the light.</p>
+            <div class="chips"><span class="chip">Unity</span><span class="chip">ARCore</span><span class="chip">UDP</span></div>
+          </div>
+        </article>
+
+        <article class="card hoverable reveal">
+          <div class="card-media" data-preview>
+            <img src="assets/img/ar-cnc.jpg" alt="AR overlay labelling a CNC control panel" loading="lazy">
+            <video muted loop playsinline preload="none" data-src="assets/media/ar-cnc.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>AR · Training</span><span>2025</span></div>
+            <h3>AR CNC machine guide</h3>
+            <p>Point a phone at a CNC control panel and each section is labelled with what it does.</p>
+            <div class="chips"><span class="chip">Unity</span><span class="chip">AR Foundation</span></div>
+          </div>
+        </article>
+
+        <article class="card hoverable reveal">
+          <div class="card-media" data-preview>
+            <img src="assets/img/vr-shooter.jpg" alt="VR shooter with an enemy in a corridor" loading="lazy">
+            <video muted loop playsinline preload="none" data-src="assets/media/vr-shooter.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>VR · Game AI</span><span>2025</span></div>
+            <h3>VR shooter</h3>
+            <p>Enemies detect, chase, and shoot at the player using a state-machine AI, on standalone Quest 3.</p>
+            <div class="chips"><span class="chip">Unity</span><span class="chip">FSM</span><span class="chip">Quest 3</span></div>
+          </div>
+        </article>
+
+        <article class="card hoverable reveal">
+          <div class="card-media" data-preview>
+            <img src="assets/img/vr-cricket.jpg" alt="Batting view in the VR cricket game" loading="lazy">
+            <video muted loop playsinline preload="none" data-src="assets/media/vr-cricket.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>VR · Physics</span><span>2025</span></div>
+            <h3>VR cricket</h3>
+            <p>Batting with natural hand movement in a stadium, with physics-driven ball flight.</p>
+            <div class="chips"><span class="chip">Unity</span><span class="chip">Physics</span></div>
+          </div>
+        </article>
+
+        <article class="card hoverable reveal">
+          <div class="card-media" data-preview>
+            <img src="assets/img/ball-tracking.jpg" alt="YOLO bounding box around a table tennis ball" loading="lazy">
+            <video muted loop playsinline preload="none" data-src="assets/media/ball-tracking.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>Computer vision</span><span>2025</span></div>
+            <h3>Table tennis ball tracking</h3>
+            <p>A custom-trained YOLOv8 model tracks the ball and logs a hit when it crosses a collision threshold.</p>
+            <div class="chips"><span class="chip">YOLOv8</span><span class="chip">OpenCV</span><span class="chip">ONNX</span></div>
+          </div>
+        </article>
+
+        <article class="card hoverable reveal">
+          <div class="card-media" data-preview>
+            <img src="assets/img/crop-app.jpg" alt="Crop recommendation app showing sensor inputs" loading="lazy" style="object-position:center 30%">
+            <video muted loop playsinline preload="none" data-src="assets/media/crop-app.mp4"></video>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>Machine learning</span><span>2026</span></div>
+            <h3>Crop recommendation and leaf disease</h3>
+            <p>A Random Forest suggests crops from soil and weather readings, and DenseNet121 classifies leaf disease from a photo.</p>
+            <div class="chips"><span class="chip">scikit-learn</span><span class="chip">PyTorch</span><span class="chip">Flask</span></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-media">
+            <div class="flow" aria-hidden="true">
+              <div class="flow-node">Next.js<small>chat UI</small></div><span class="flow-arrow">→</span>
+              <div class="flow-node">FastAPI<small>REST + SSE</small></div><span class="flow-arrow">→</span>
+              <div class="flow-node">Ollama<small>qwen2.5-coder</small></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>Agentic AI</span><span>2026 · ongoing</span></div>
+            <h3>Local AI coding assistant</h3>
+            <p>A modular backend that streams chat, manages models, and keeps conversation memory, all running on local LLMs.</p>
+            <div class="chips"><span class="chip">FastAPI</span><span class="chip">Next.js</span><span class="chip">Ollama</span></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-media">
+            <div class="flow" aria-hidden="true">
+              <div class="flow-node">Magic bitboards<small>move generation</small></div><span class="flow-arrow">→</span>
+              <div class="flow-node">Netcode<small>synced pieces</small></div><span class="flow-arrow">→</span>
+              <div class="flow-node">Relay<small>online play</small></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>XR · Multiplayer</span><span>2026</span></div>
+            <h3>StrangeChess</h3>
+            <p>A multiplayer XR chess game with bitboard move generation and online matches through Unity Relay.</p>
+            <div class="chips"><span class="chip">Unity</span><span class="chip">Netcode</span><span class="chip">XR Toolkit</span></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-media">
+            <div class="flow" aria-hidden="true">
+              <div class="flow-node">Body tracking<small>Movement SDK</small></div><span class="flow-arrow">→</span>
+              <div class="flow-node">IK avatars<small>reach clamp</small></div><span class="flow-arrow">→</span>
+              <div class="flow-node">Networking<small>local + remote</small></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>Mixed reality · Quest</span><span>2026</span></div>
+            <h3>PartyGames and SmashAR</h3>
+            <p>Full-body tracked avatars and networked mini-games for Meta Quest, built on the Movement SDK.</p>
+            <div class="chips"><span class="chip">Unity</span><span class="chip">Movement SDK</span><span class="chip">Quest</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:72px">
+        <div class="section-head" style="margin-bottom:20px">
+          <div>
+            <div class="eyebrow">Hardware lab</div>
+            <h3 style="font-size:24px">Things wired together on the bench</h3>
+          </div>
+        </div>
+        <div class="lab-list">
+          <div class="lab-item reveal"><h4>UAV powertrain research</h4><p>At IIT Bombay: a current-sensing circuit that detects engine start, plus motor control tested on microcontrollers.</p><span class="chip">IIT Bombay</span></div>
+          <div class="lab-item reveal"><h4>ESP32 Bluetooth gamepad</h4><p>An ESP32 that shows up as a Bluetooth game controller, with physical buttons mapped to gamepad inputs.</p><span class="chip">ESP32 · BLE</span></div>
+          <div class="lab-item reveal"><h4>Water quality monitor</h4><p>An ESP8266 node that reads TDS and water temperature and streams them to a Blynk dashboard.</p><span class="chip">ESP8266 · IoT</span></div>
+          <div class="lab-item reveal"><h4>Water level controller</h4><p>Tank level sensing with a Flask server that logs history and switches the pump in auto or manual mode.</p><span class="chip">Flask · Sensors</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ask my robot -->
+  <section class="section" id="ask">
+    <div class="container robot">
+      <div>
+        <div class="eyebrow">Ask my robot</div>
+        <h2>Questions about my work? Ask here.</h2>
+        <p class="lead" style="margin-top:16px">This assistant searches my project write-ups with BM25 retrieval, the same method behind KisanAI. It runs entirely in your browser, and each answer shows its sources.</p>
+        <p class="muted" style="font-size:14px">It only knows what is on this site, so it will say so when it doesn't have an answer.</p>
+      </div>
+      <div class="console">
+        <div class="console-head"><span>bolt@portfolio</span><span id="robotIndex">index: loading</span></div>
+        <div class="console-log" id="robotLog" aria-live="polite"></div>
+        <div class="console-suggest chips" id="robotSuggest"></div>
+        <form class="console-form" id="robotForm" autocomplete="off">
+          <label class="sr-only" for="robotInput">Your question</label>
+          <input class="input" id="robotInput" placeholder="What did you build with YOLO?" maxlength="200">
+          <button class="btn btn-primary" type="submit">Ask</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container contact">
+      <div>
+        <div class="eyebrow">Contact</div>
+        <h2>Let's build something together.</h2>
+        <p class="lead" style="margin-top:16px">Internships, research, or a project idea. Send a message and the drone will bring it in.</p>
+        <div class="pilot" aria-hidden="true">
+          <svg viewBox="0 0 360 300" role="presentation">
+            <path class="signal-line" d="M262 150 C 300 110, 320 70, 352 30" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="170" cy="292" rx="120" ry="7" fill="var(--line)"/>
+            <path d="M80 292 C 80 230, 110 196, 170 196 C 230 196, 260 230, 260 292 Z" fill="var(--accent)"/>
+            <path d="M150 196 L170 222 L190 196" fill="none" stroke="var(--bg)" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="156" y="170" width="28" height="30" rx="10" fill="#d4b090"/>
+            <circle cx="170" cy="132" r="44" fill="#d4b090"/>
+            <path d="M126 128 C 124 92, 148 78, 172 78 C 200 78, 218 96, 214 124 C 206 108, 190 102, 172 104 C 154 106, 136 112, 126 128 Z" fill="#2a2622"/>
+            <circle cx="186" cy="134" r="3.4" fill="#2a2622"/>
+            <circle cx="208" cy="130" r="3.4" fill="#2a2622"/>
+            <path d="M190 154 Q 200 160 210 152" fill="none" stroke="#2a2622" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M116 236 C 140 246, 176 234, 206 222" fill="none" stroke="#d4b090" stroke-width="18" stroke-linecap="round"/>
+            <path d="M232 248 C 250 236, 254 214, 240 200" fill="none" stroke="#d4b090" stroke-width="18" stroke-linecap="round"/>
+            <rect x="200" y="180" width="70" height="44" rx="12" fill="#2b2f35"/>
+            <circle cx="219" cy="202" r="8" fill="#4a5058"/>
+            <circle cx="251" cy="202" r="8" fill="#4a5058"/>
+            <circle cx="219" cy="202" r="3" fill="#8a9099"/>
+            <circle cx="251" cy="202" r="3" fill="#8a9099"/>
+            <rect x="256" y="148" width="4" height="34" rx="2" fill="#2b2f35"/>
+            <circle cx="258" cy="148" r="5" fill="var(--sand)"/>
+          </svg>
+        </div>
+      </div>
+
+      <form class="sensor-form" id="contactForm" novalidate>
+        <div class="sensor-head">
+          <div>
+            <div class="led-label">Transmission</div>
+            <div style="font-weight:600;margin-top:4px">Send a message</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="led-label" id="signalLabel">No signal</span>
+            <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cName">Name <span class="led-label"><span class="led" data-led="name"></span><span data-led-text="name">Standby</span></span></label>
+          <input class="input" id="cName" name="name" placeholder="Ada Lovelace" autocomplete="name">
+          <div class="field-error" data-error="name"></div>
+        </div>
+        <div class="field">
+          <label for="cEmail">Email <span class="led-label"><span class="led" data-led="email"></span><span data-led-text="email">Standby</span></span></label>
+          <input class="input" id="cEmail" name="email" type="email" placeholder="ada@example.com" autocomplete="email">
+          <div class="field-error" data-error="email"></div>
+        </div>
+        <div class="field">
+          <label for="cMsg">Message <span class="led-label"><span class="led" data-led="message"></span><span data-led-text="message">Standby</span></span></label>
+          <textarea class="input" id="cMsg" name="message" placeholder="Hi Sujay, I'm working on a robotics project and..."></textarea>
+          <div class="field-error" data-error="message"></div>
+        </div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="sensor-foot">
+          <div class="landing">
+            <span class="pad" id="landingPad" aria-hidden="true">
+              <svg class="pad-drone" viewBox="0 0 84 84"><use href="#droneShape"/></svg>
+            </span>
+            <button class="btn btn-primary" id="contactBtn" type="submit">Contact me</button>
+          </div>
+          <span class="form-status" id="formStatus" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year></span> Sujay Kamuni · Mumbai</span>
+    <div class="footer-links">
+      <a href="mailto:kamunisujay@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/sujay-kamuni-855878271/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/SujayKamuni" target="_blank" rel="noopener">GitHub</a>
+      <button class="link-btn" type="button" data-open-game>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="4" r="2.2"/><circle cx="12" cy="4" r="2.2"/><circle cx="4" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg>
+        Fly the drone
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- Shared drone shape, used by the companion, the landing pad, and the game -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="droneShape">
+      <ellipse class="shadow" cx="42" cy="78" rx="18" ry="3" fill="var(--ink)" opacity="0.08"/>
+      <path d="M22 22 L62 62 M62 22 L22 62" stroke="var(--ink-2)" stroke-width="3.2" stroke-linecap="round"/>
+      <g fill="var(--ink-2)"><circle cx="22" cy="22" r="4"/><circle cx="62" cy="22" r="4"/><circle cx="22" cy="62" r="4"/><circle cx="62" cy="62" r="4"/></g>
+      <g class="rotor"><ellipse cx="22" cy="22" rx="14" ry="2.6" fill="var(--accent)" opacity="0.55"/></g>
+      <g class="rotor"><ellipse cx="62" cy="22" rx="14" ry="2.6" fill="var(--accent)" opacity="0.55"/></g>
+      <g class="rotor"><ellipse cx="22" cy="62" rx="14" ry="2.6" fill="var(--accent)" opacity="0.55"/></g>
+      <g class="rotor"><ellipse cx="62" cy="62" rx="14" ry="2.6" fill="var(--accent)" opacity="0.55"/></g>
+      <rect x="31" y="31" width="22" height="22" rx="7" fill="var(--ink)"/>
+      <circle cx="42" cy="42" r="3.2" fill="var(--sage)"/>
+    </g>
+  </defs>
+</svg>
+
+<dialog class="game" id="game" aria-labelledby="gameTitle">
+  <div class="game-head">
+    <div>
+      <h3 id="gameTitle">Fly the drone</h3>
+      <div class="readout" style="margin-top:4px"><span>Fly through each gate to collect a skill</span></div>
+    </div>
+    <button class="icon-btn" type="button" data-close-game aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <canvas id="gameCanvas" width="900" height="480"></canvas>
+  <div class="game-foot">
+    <div class="readout"><span>GATES <b id="gameScore">0 / 8</b></span><span>TIME <b id="gameTime">0.0 s</b></span><span id="gameHint">Arrow keys or WASD. On touch, hold where you want to fly.</span></div>
+    <div class="chips" id="gameSkills"></div>
+  </div>
+</dialog>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/data/knowledge.js"></script>
+<script src="assets/js/robot.js"></script>
+<script src="assets/js/contact.js"></script>
+<script src="assets/js/drone.js"></script>
+<script src="assets/js/game.js"></script>
+<script>
+  (function () {
+    const s = document.getElementById("lightSlider"), b = document.getElementById("bulb"), v = document.getElementById("lightVal");
+    function upd() {
+      const p = +s.value;
+      v.textContent = p + "%";
+      b.style.opacity = (0.25 + p / 100 * 0.75).toFixed(2);
+      b.style.boxShadow = "0 0 " + Math.round(p * 0.7) + "px " + Math.round(p * 0.25) + "px color-mix(in srgb, var(--sand) " + Math.round(p * 0.6) + "%, transparent)";
+    }
+    s.addEventListener("input", upd); upd();
+  })();
+</script>
+</body>
+</html>

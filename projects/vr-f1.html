@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VR Formula 1 AI · Sujay Kamuni</title>
+  <meta name="description" content="A VR Formula 1 game for Meta Quest 3 with a custom AI driver that follows a spline racing line and controls its own steering, throttle, and braking.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">SK</span>Sujay Kamuni</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#ask">Ask my robot</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm btn-resume" href="../assets/resume/Sujay_Kamuni_Resume.pdf" download>Résumé</a>
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+      <button class="icon-btn menu-btn" data-menu aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="project-hero">
+    <div class="container">
+      <div class="crumbs"><a href="../index.html#work">Work</a> / VR Formula 1</div>
+      <div class="eyebrow">VR · Game AI</div>
+      <h1>VR Formula 1 with an AI driver built from scratch</h1>
+      <p class="lead">A Formula 1 race on Meta Quest 3 against an AI opponent that reads a spline racing line and decides its own steering, throttle, and braking every frame, with no pre-made animations or third-party driving plugins.</p>
+      <div class="facts">
+        <div class="fact"><div class="k">Year</div><div class="v">2025</div></div>
+        <div class="fact"><div class="k">Platform</div><div class="v">Meta Quest 3, standalone</div></div>
+        <div class="fact"><div class="k">Role</div><div class="v">Solo developer</div></div>
+        <div class="fact"><div class="k">Stack</div><div class="v">Unity · C#</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Live demo</div>
+          <h2>Drive the AI yourself</h2>
+        </div>
+        <p>A browser version of the same idea. Click the track to add waypoints, and the driver re-plans its line, braking points, and speed.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-bar">
+          <span class="title"><span class="status-dot" aria-hidden="true"></span>AI driver · spline follow</span>
+          <div class="readout">
+            <span>SPEED <b id="f1Speed">0 km/h</b></span>
+            <span>STEER <b id="f1Steer">0°</b></span>
+            <span>THR <span class="meter"><span id="f1Thr"></span></span></span>
+            <span>BRK <span class="meter brake"><span id="f1Brk"></span></span></span>
+            <span><b id="f1Mode">IDLE</b></span>
+          </div>
+        </div>
+        <canvas id="f1Canvas" aria-label="Top-down track where an AI car follows a spline racing line. Click to add waypoints."></canvas>
+        <div class="demo-foot">
+          <div class="readout"><span>LAP <b id="f1Lap">0</b></span><span>LAST <b id="f1LastLap">--</b></span><span>Trail: <span class="on">green</span> on throttle, <span class="warn">gold</span> under braking</span></div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="f1Clear" type="button">Clear waypoints</button>
+            <button class="btn btn-sm" id="f1Reset" type="button">Reset track</button>
+          </div>
+        </div>
+      </div>
+      <p class="caption">Browser re-creation of the controller logic for illustration. The Unity version runs on 3D vehicle physics.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Footage</div>
+          <h2>In the headset</h2>
+        </div>
+      </div>
+      <div class="split">
+        <div>
+          <div class="video-frame"><video controls muted playsinline preload="metadata" poster="../assets/img/f1-cockpit.jpg" src="../assets/media/f1-cockpit.mp4"></video></div>
+          <p class="caption">Cockpit view on Quest 3, racing the AI opponent.</p>
+        </div>
+        <div>
+          <div class="video-frame"><video controls muted playsinline preload="metadata" poster="../assets/img/f1-ai-driver.jpg" src="../assets/media/f1-ai-driver.mp4"></video></div>
+          <p class="caption">The AI car driving the racing line, recorded in the Unity editor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">How it works</div>
+          <h2>Three decisions, every frame</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h4>Where am I on the line?</h4><p>The racing line is a spline through the track. The AI finds its closest point on it and tracks progress, so it always knows which corner is next.</p></div>
+        <div class="step reveal"><h4>Where should I steer?</h4><p>It looks ahead along the spline, further at higher speed, and steers toward that point. This keeps the car smooth through corners instead of twitching between waypoints.</p></div>
+        <div class="step reveal"><h4>How fast can I go?</h4><p>It reads the curvature coming up, works out a safe corner speed, and brakes early enough to reach it, then gets back on the throttle at the exit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <div class="eyebrow">What I built</div>
+        <h2>From empty scene to race</h2>
+        <ul class="built" style="margin-top:20px">
+          <li>A complete AI driving system, written from scratch, that controls steering, throttle, and braking along a spline racing line.</li>
+          <li>A competitive opponent that adjusts its speed, corners smoothly, and holds the racing line.</li>
+          <li>Physics-based vehicle handling combined with the AI's decision-making for realistic racing behaviour.</li>
+          <li>A fully drivable F1 car with VR cockpit controls, optimised to run standalone on Meta Quest 3.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-title">Stack</div>
+        <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Meta Quest 3</span><span class="chip">Vehicle physics</span><span class="chip">Splines</span></div>
+        <div class="col-title" style="margin-top:32px">Skills shown</div>
+        <div class="chips"><span class="chip">Game AI</span><span class="chip">Control systems</span><span class="chip">Path following</span><span class="chip">VR optimisation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;border-top:0">
+    <div class="container">
+      <a class="next-project" href="optilam.html">
+        <div><div class="k">Next project</div><h3>OptiLAM: laser-cut 3D printing</h3></div>
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year></span> Sujay Kamuni · Mumbai</span>
+    <div class="footer-links">
+      <a href="mailto:kamunisujay@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/sujay-kamuni-855878271/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/SujayKamuni" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/demos/f1.js"></script>
+</body>
+</html>

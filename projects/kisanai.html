@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KisanAI · Sujay Kamuni</title>
+  <meta name="description" content="KisanAI: a multilingual agricultural voice assistant with BM25 retrieval over about 9,000 documents and a local Llama 3 model.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">SK</span>Sujay Kamuni</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#ask">Ask my robot</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm btn-resume" href="../assets/resume/Sujay_Kamuni_Resume.pdf" download>Résumé</a>
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+      <button class="icon-btn menu-btn" data-menu aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="project-hero">
+    <div class="container">
+      <div class="crumbs"><a href="../index.html#work">Work</a> / KisanAI</div>
+      <div class="eyebrow">Generative AI · RAG</div>
+      <h1>KisanAI: farming advice in the farmer's own language</h1>
+      <p class="lead">A voice assistant for Indian farmers. They speak in English, Hindi, or Marathi; the system retrieves facts from an agricultural knowledge base and a local Llama 3 model answers out loud, in the same language.</p>
+      <div class="facts">
+        <div class="fact"><div class="k">Year</div><div class="v">2026</div></div>
+        <div class="fact"><div class="k">Team</div><div class="v">4 students, B.Tech Sem 6</div></div>
+        <div class="fact"><div class="k">Knowledge base</div><div class="v">~9,000 documents</div></div>
+        <div class="fact"><div class="k">Stack</div><div class="v">Flask · BM25 · Llama 3</div></div>
+      </div>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn" href="https://github.com/SujayKamuni/Kisan_AI" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Live demo</div>
+          <h2>Step one: which language is this?</h2>
+        </div>
+        <p>KisanAI's language detector, ported line for line from the Python backend. Type or pick a sample, and see how it decides before anything reaches the model.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-bar">
+          <span class="title"><span class="status-dot" aria-hidden="true"></span>detect_language()</span>
+          <div class="chips" id="kSamples">
+            <button class="chip" type="button" data-text="Which fertilizer is best for wheat in winter?">English sample</button>
+            <button class="chip" type="button" data-text="गेहूं की फसल में कौन सा खाद डालें?">Hindi sample</button>
+            <button class="chip" type="button" data-text="माझ्या पिकाला कोणते खत द्यावे?">Marathi sample</button>
+          </div>
+        </div>
+        <div class="detector">
+          <label class="sr-only" for="kInput">Farmer's question</label>
+          <textarea class="input" id="kInput" rows="2" style="min-height:80px;font-family:var(--font),'Noto Sans Devanagari',sans-serif;font-size:17px" placeholder="Type a question in English, Hindi, or Marathi"></textarea>
+          <div class="detect-out">
+            <div class="stat"><div class="v" id="kRatio">0%</div><div class="k">Devanagari characters</div></div>
+            <div class="stat"><div class="v" id="kWord" style="font-family:var(--font),'Noto Sans Devanagari',sans-serif">none</div><div class="k">Marathi keyword found</div></div>
+            <div class="stat"><div class="v" id="kLang">English</div><div class="k">Detected language</div></div>
+          </div>
+          <div class="readout" id="kTrace"><span>Rule: more than 20% Devanagari → Hindi, or Marathi if a Marathi keyword appears. Otherwise English.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Pipeline</div>
+          <h2>From a spoken question to a spoken answer</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h4>Listen</h4><p>The browser records the farmer's voice with the MediaRecorder API, then speech-to-text transcribes it and the language is detected.</p></div>
+        <div class="step reveal"><h4>Retrieve</h4><p>The question is tokenised and scored against about 9,000 agricultural documents with BM25. The top 5 matches become the context.</p></div>
+        <div class="step reveal"><h4>Answer</h4><p>Llama 3, running locally through Ollama, answers using that context, live weather, and the conversation so far, then gTTS reads it aloud.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <div class="eyebrow">Why retrieval</div>
+        <h2>Grounded answers, not guesses</h2>
+        <p style="margin-top:16px">A language model on its own answers from memory, which can be out of date or wrong for local crops. Retrieval puts real agricultural facts into every prompt, so answers stay specific and checkable.</p>
+        <p>BM25 was chosen for its speed on a CPU-only setup and because keyword overlap works well for crop names, pests, and fertilisers. The same method powers the "Ask my robot" assistant on this site's homepage.</p>
+      </div>
+      <div>
+        <div class="col-title">What I built</div>
+        <ul class="built">
+          <li>A responsive web app and Android WebView client with multilingual advice in English, Hindi, and Marathi.</li>
+          <li>A BM25 RAG pipeline indexing about 9,000 documents to ground Llama 3's responses.</li>
+          <li>Voice capture in the browser, automatic language detection, live weather, and text-to-speech replies.</li>
+        </ul>
+        <div class="col-title" style="margin-top:32px">Stack</div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">BM25</span><span class="chip">Llama 3</span><span class="chip">Ollama</span><span class="chip">gTTS</span><span class="chip">Android WebView</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;border-top:0">
+    <div class="container">
+      <a class="next-project" href="vrats.html">
+        <div><div class="k">Next project</div><h3>VRATS: VR army training simulator</h3></div>
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year></span> Sujay Kamuni · Mumbai</span>
+    <div class="footer-links">
+      <a href="mailto:kamunisujay@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/sujay-kamuni-855878271/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/SujayKamuni" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js"></script>
+<script>
+  /* Port of detect_language() from KisanAI's app.py. */
+  (function () {
+    const MARATHI = ["आहे", "नाही", "आणि", "करा", "माझ्या", "तुमच्या", "आमच्या", "पीक", "शेती", "मला", "कसे", "काय", "केले", "होते", "असते"];
+    const NAMES = { en: "English", hi: "Hindi", mr: "Marathi" };
+    const input = document.getElementById("kInput");
+    const ratioEl = document.getElementById("kRatio"), wordEl = document.getElementById("kWord"), langEl = document.getElementById("kLang"), trace = document.getElementById("kTrace");
+
+    function detect(text) {
+      const chars = [...text];
+      const dev = chars.filter((c) => c >= "ऀ" && c <= "ॿ").length;
+      const total = chars.filter((c) => c.trim()).length;
+      if (!total) return { lang: "en", ratio: 0, word: null };
+      const ratio = dev / total;
+      if (ratio > 0.2) {
+        const word = MARATHI.find((w) => text.includes(w)) || null;
+        return { lang: word ? "mr" : "hi", ratio, word };
+      }
+      return { lang: "en", ratio, word: null };
+    }
+
+    function render() {
+      const r = detect(input.value);
+      ratioEl.textContent = Math.round(r.ratio * 100) + "%";
+      wordEl.textContent = r.word || "none";
+      langEl.textContent = NAMES[r.lang];
+      const why = !input.value.trim() ? "Waiting for input."
+        : r.ratio <= 0.2 ? "Devanagari is " + Math.round(r.ratio * 100) + "%, at or below 20%, so the text is treated as English."
+        : r.word ? "Devanagari is above 20% and “" + r.word + "” is a Marathi keyword, so the text is Marathi."
+        : "Devanagari is above 20% with no Marathi keywords, so the text is Hindi.";
+      trace.innerHTML = "";
+      const s = document.createElement("span");
+      s.textContent = why + (input.value.trim() ? " The answer and speech will use " + NAMES[r.lang] + "." : "");
+      trace.appendChild(s);
+    }
+    input.addEventListener("input", render);
+    document.querySelectorAll("#kSamples .chip").forEach((b) => b.addEventListener("click", () => {
+      input.value = b.dataset.text;
+      document.querySelectorAll("#kSamples .chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    }));
+    document.querySelector("#kSamples .chip[data-text^='माझ्या']").click();
+  })();
+</script>
+</body>
+</html>
