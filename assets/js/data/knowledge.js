@@ -94,20 +94,6 @@ window.SK_KNOWLEDGE = [
     answer: "Sujay is building a local AI coding assistant: a FastAPI backend that talks to Ollama-hosted models (such as qwen2.5-coder), with streaming chat, model management, and conversation memory, and a Next.js frontend.",
   },
   {
-    id: "chess",
-    title: "StrangeChess",
-    url: "#projects",
-    text: "StrangeChess chess game multiplayer XR magic bitboards move generation Unity Netcode Relay online networking",
-    answer: "StrangeChess is a multiplayer XR chess game. Move generation uses magic bitboards, and matches run online through Unity Netcode and Relay.",
-  },
-  {
-    id: "party",
-    title: "PartyGames and SmashAR",
-    url: "#projects",
-    text: "PartyGames SmashAR mixed reality Quest Movement SDK body tracking full body avatars IK networking multiplayer mini games",
-    answer: "PartyGames and SmashAR are networked mixed-reality games for Meta Quest, with full-body tracked avatars built on the Movement SDK.",
-  },
-  {
     id: "iitb",
     title: "IIT Bombay internship",
     url: "#about",
