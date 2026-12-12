@@ -454,6 +454,14 @@ dialog.game::backdrop { background: rgba(18, 20, 22, 0.55); }
 .video-frame.square { max-width: 640px; margin: 0 auto; }
 .caption { font: 12px/1.5 var(--mono); color: var(--ink-3); margin-top: 10px; }
 
+#app-walkthrough { scroll-margin-top: 80px; }
+.app-showcase { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: 24px; }
+.app-showcase figure { margin: 0; min-width: 0; }
+.app-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.app-screens a { display: block; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.app-screens img { width: 100%; height: auto; }
+@media (max-width: 720px) { .app-showcase { grid-template-columns: minmax(0, 1fr); } }
+
 .demo { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
 .demo-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); }
 .demo-bar .title { font: 12px/1 var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; display: flex; align-items: center; gap: 8px; }
