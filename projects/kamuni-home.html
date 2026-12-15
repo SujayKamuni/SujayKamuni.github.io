@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kamuni Home · Sujay Kamuni</title>
+  <meta name="description" content="A Raspberry Pi home dashboard, a custom MCP server and a fine-tuned FunctionGemma model. See how the agent performed on two sets of simulated commands.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">SK</span>Sujay Kamuni</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#ask">Ask my robot</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm btn-resume" href="../assets/resume/Sujay_Kamuni_Resume.pdf" download>Résumé</a>
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+      <button class="icon-btn menu-btn" data-menu aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="project-hero">
+    <div class="container">
+      <div class="crumbs"><a href="../index.html#work">Work</a> / Kamuni Home</div>
+      <div class="split home-intro">
+        <div>
+          <div class="eyebrow">Home automation · 2026</div>
+          <h1>Kamuni Home</h1>
+          <p class="lead">I run my home dashboard and Home Assistant on a Raspberry Pi. From my phone, I can change a fan setting, check air quality or find the box where I put a spare cable.</p>
+          <p class="lead">I built a Model Context Protocol (MCP) server for the dashboard and fine-tuned FunctionGemma 270M to use its tools. On 150 simulated commands, the model went from <strong>29 passes to 130</strong>.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#results">View benchmark</a>
+            <a class="btn" href="#tools">Explore the MCP tools</a>
+          </div>
+        </div>
+        <figure>
+          <div class="app-screens">
+            <a href="../assets/img/kamuni-automation.png"><img src="../assets/img/kamuni-automation.png" width="780" height="1380" alt="Open full-size mobile dashboard with device filters and air purifier controls"></a>
+            <a href="../assets/img/kamuni-purifier.png"><img src="../assets/img/kamuni-purifier.png" width="780" height="1380" alt="Open full-size purifier view with PM2.5 and filter life readings"></a>
+          </div>
+          <figcaption class="caption">My mobile dashboard in mock mode. Tap either screen to enlarge.</figcaption>
+        </figure>
+      </div>
+      <div class="facts">
+        <div class="fact"><div class="k">Running on the Pi</div><div class="v">Home Assistant + Python</div></div>
+        <div class="fact"><div class="k">Deployment</div><div class="v">Docker Compose</div></div>
+        <div class="fact"><div class="k">Tool interface</div><div class="v">FastMCP · JSON Schema</div></div>
+        <div class="fact"><div class="k">Model testing</div><div class="v">500 simulated commands</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <div class="eyebrow">Raspberry Pi deployment</div>
+        <h2>What runs at home</h2>
+        <p>I moved the system from my Windows development PC to a Raspberry Pi so the dashboard stays available when my PC is off. Docker Compose runs two containers on the Pi. Home Assistant talks to appliances, and my Python <code>aiohttp</code> backend serves the dashboard and its APIs.</p>
+        <p>Home Assistant sends state changes to Python over a WebSocket. The backend streams them to the browser with Server-Sent Events, so a device card updates without a page refresh. I use Tailscale to reach the dashboard from my phone away from home.</p>
+        <p><strong>Live hardware tests</strong> covered three fans and two air purifiers. When I toggled a fan’s LED, the dashboard showed the change. I then restored the original setting.</p>
+      </div>
+      <div class="prose">
+        <div class="eyebrow">Dashboard</div>
+        <h2>Devices, storage and rooms</h2>
+        <p><strong>Automation.</strong> I can control individual appliances or run a scene. “Leaving home” requests that the TVs and purifier switch off. The dashboard reports each step separately, so I can tell which actions succeeded if a device is offline.</p>
+        <p><strong>Storage.</strong> Each room shows its appliances and storage units together. I track quantities and moves in SQLite. Scanning a QR label or tapping an NFC tag opens that container’s inventory on my phone.</p>
+        <p><strong>Data integrity.</strong> A batch can add up to 500 items. If one entry is invalid, SQLite rolls back the entire batch, including its history. My 40 backend tests cover inventory totals, recovery from backups, permissions and device updates.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section home-examples" id="tools">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="eyebrow">Custom MCP server</div><h2>How a command becomes a tool call</h2></div>
+        <p>My FastMCP server exposes the dashboard APIs as tools. The Python client checks arguments against JSON schemas and verifies IDs against earlier results. In baseline tests it blocked 18 attempts to control a device without looking it up first.</p>
+      </div>
+      <p class="muted">Explore three expected call sequences from my simulated benchmark.</p>
+      <details open>
+        <summary>“Turn on the living room TV.”</summary>
+        <div>
+          <code>list_devices()</code>
+          <code>control_device(device_id="living-room-tv", action="on")</code>
+          <p>The client checks that the TV is available and supports the requested action. If the model skips the lookup, the client rejects the command.</p>
+        </div>
+      </details>
+      <details>
+        <summary>“Search for AA batteries, then set the total quantity to 12.”</summary>
+        <div>
+          <code>search_inventory(query="AA batteries")</code>
+          <code>set_item_quantity(item_id=63, quantity=12)</code>
+          <p>The simulated search returns item 63. The model needs to use that exact ID and replace the previous count with 12.</p>
+        </div>
+      </details>
+      <details>
+        <summary>“Check whether the balcony light exists and turn it on if it does.”</summary>
+        <div>
+          <code>list_devices()</code>
+          <p>The simulated device list has no matching light. The correct sequence ends here, with no change to any device.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="section home-results" id="results">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="eyebrow">FunctionGemma 270M · 15 December 2026</div><h2>Tool use after fine-tuning</h2></div>
+        <p>Each test checks whether the agent selects the right tools, supplies the right arguments, calls them in order and finishes with a reply. I scored the actions in simulation and left the wording of the reply ungraded.</p>
+      </div>
+      <div class="split">
+        <div class="prose">
+          <h3>Original 150 commands</h3>
+          <p>The base model failed all 36 device settings tests. After the second training run it passed 34, including requests that required a device lookup first.</p>
+          <div class="bench-bars">
+            <div>Base model <strong>29 / 150 · 19.3%</strong><meter min="0" max="150" value="29" aria-label="Base model, original commands"></meter></div>
+            <div>5,000 examples <strong>102 / 150 · 68.0%</strong><meter min="0" max="150" value="102" aria-label="First run, original commands"></meter></div>
+            <div>15,000 examples <strong>130 / 150 · 86.7%</strong><meter min="0" max="150" value="130" aria-label="Second run, original commands"></meter></div>
+          </div>
+        </div>
+        <div class="prose">
+          <h3>350 new commands</h3>
+          <p>I tested both models on 50 commands per category across different simulated homes. I kept all 79 test phrasing patterns out of the second run’s training and validation sets.</p>
+          <div class="bench-bars">
+            <div>5,000 examples <strong>163 / 350 · 46.6%</strong><meter min="0" max="350" value="163" aria-label="First run, new commands"></meter></div>
+            <div>15,000 examples <strong>304 / 350 · 86.9%</strong><meter min="0" max="350" value="304" aria-label="Second run, new commands"></meter></div>
+          </div>
+        </div>
+      </div>
+      <details class="bench-breakdown">
+        <summary>Compare results by command type</summary>
+        <table class="metric-table">
+          <caption>Commands passed in simulation. Each training run started from the base model.</caption>
+          <thead><tr><th scope="col">Original set</th><th scope="col">Base</th><th scope="col">5,000 examples</th><th scope="col">15,000 examples</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Device status</th><td>6/14</td><td>11/14</td><td>10/14</td></tr>
+            <tr><th scope="row">Device power</th><td>0/20</td><td>18/20</td><td>16/20</td></tr>
+            <tr><th scope="row">Device settings</th><td>0/36</td><td>14/36</td><td>34/36</td></tr>
+            <tr><th scope="row">Scenes</th><td>3/10</td><td>8/10</td><td>10/10</td></tr>
+            <tr><th scope="row">Inventory lookups</th><td>10/28</td><td>21/28</td><td>24/28</td></tr>
+            <tr><th scope="row">Inventory changes</th><td>2/24</td><td>17/24</td><td>20/24</td></tr>
+            <tr><th scope="row">No change expected</th><td>8/18</td><td>13/18</td><td>16/18</td></tr>
+          </tbody>
+        </table>
+        <table class="metric-table">
+          <caption>New test set with 50 commands per category</caption>
+          <thead><tr><th scope="col">New set</th><th scope="col">5,000 examples</th><th scope="col">15,000 examples</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Device status</th><td>36/50</td><td>49/50</td></tr>
+            <tr><th scope="row">Device power</th><td>22/50</td><td>41/50</td></tr>
+            <tr><th scope="row">Device settings</th><td>12/50</td><td>46/50</td></tr>
+            <tr><th scope="row">Scenes</th><td>35/50</td><td>50/50</td></tr>
+            <tr><th scope="row">Inventory lookups</th><td>21/50</td><td>43/50</td></tr>
+            <tr><th scope="row">Inventory changes</th><td>11/50</td><td>36/50</td></tr>
+            <tr><th scope="row">No change expected</th><td>26/50</td><td>39/50</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <div class="eyebrow">Training pipeline</div>
+        <h2>How I built the examples</h2>
+        <p>I exported the MCP tool definitions and used Qwen3.5-9B to suggest different ways to phrase each request. My simulator supplied the exact IDs and values, then replayed each expected sequence to catch invalid calls.</p>
+        <p>The second training set contained <strong>15,000 examples and 23,958 tool calls</strong>. I trained FunctionGemma for three epochs with PyTorch and Hugging Face Transformers, checking the loss on 1,500 separate validation examples after each epoch.</p>
+      </div>
+      <div class="prose">
+        <div class="eyebrow">Deployment decision</div>
+        <h2>Why the agent still runs in simulation</h2>
+        <p>On the new test set, the model chose the right tool sequence for 317 commands. In 13 of those cases, it supplied incorrect arguments. A tool can accept a valid quantity even when it’s the wrong quantity for the request.</p>
+        <p>Of 215 changes the model made in the simulator, <strong>11 were unintended</strong>. I’m keeping model-driven changes disabled by default while I review those failures. The dashboard itself is live on the Pi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;border-top:0">
+    <div class="container">
+      <a class="next-project" href="vr-f1.html">
+        <div><div class="k">Next project</div><h3>VR Formula 1 with a custom AI driver</h3></div>
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year></span> Sujay Kamuni · Mumbai</span>
+    <div class="footer-links">
+      <a href="mailto:kamunisujay@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/sujay-kamuni-855878271/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/SujayKamuni" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

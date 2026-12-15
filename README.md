@@ -13,7 +13,7 @@ Then open http://localhost:5500. Opening `index.html` directly from disk also wo
 ## Before publishing
 
 1. **Formspree.** Open `assets/js/contact.js` and paste your form ID into `FORMSPREE_ID` (the part after `https://formspree.io/f/`). Until then, the contact form falls back to opening the visitor's email app.
-2. **Résumé.** `assets/resume/Sujay_Kamuni_Resume.pdf` is a copy of `Sujay_Resume_RAI.pdf`. Replace it when the résumé changes.
+2. **Résumé.** `assets/resume/Sujay_Kamuni_Resume.pdf` is the public copy of `Sujay_Kamuni_Resume_Portfolio.pdf`. Replace it when the résumé changes.
 
 ## Deploy
 
@@ -24,6 +24,7 @@ Any static host works. On GitHub Pages: push this folder to a repository, then g
 ```
 index.html                  Homepage
 projects/                   One page per flagship project
+  kamuni-home.html          Dashboard screenshots, MCP examples and FunctionGemma benchmark results
   vr-f1.html                Live AI-driver demo
   optilam.html              Live GA nesting demo, real nested sheets, software screenshots
   wildlife-ai.html          Ground truth vs. prediction viewer

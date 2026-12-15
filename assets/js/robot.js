@@ -100,7 +100,7 @@
       related);
   }
 
-  const SUGGESTIONS = ["What is OptiLAM?", "Which projects use YOLO?", "How does the F1 AI drive?", "What did you do at IIT Bombay?", "How do I contact you?"];
+  const SUGGESTIONS = ["How does your MCP server work?", "What is OptiLAM?", "Which projects use YOLO?", "How does the F1 AI drive?", "What did you do at IIT Bombay?", "How do I contact you?"];
   SUGGESTIONS.forEach((s) => {
     const c = el("button", "chip", s);
     c.type = "button";

@@ -45,7 +45,7 @@
       <div>
         <div class="eyebrow">Robotics · AI · XR</div>
         <h1>I build machines that <em>see</em>, <em>decide</em>, and <em>move</em>.</h1>
-        <p class="lead">Robotics and AI engineer from Mumbai. I work across autonomous behaviour, computer vision, and VR/AR, from a racing AI built from scratch to a laser-cutting 3D printer driven by a genetic algorithm.</p>
+        <p class="lead">Robotics and AI engineer from Mumbai. I work across autonomous behaviour, computer vision, and VR/AR, from a custom MCP server for home automation to a racing AI built from scratch.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="#work">See my work</a>
           <a class="btn" href="#ask">Ask my robot</a>
@@ -121,7 +121,7 @@
         <div class="col-title">Skills</div>
         <div class="skills">
           <div class="skill-group reveal"><h4>Robotics</h4><div class="chips"><span class="chip">ROS 2</span><span class="chip">Gazebo</span><span class="chip">Navigation2</span><span class="chip">SLAM</span><span class="chip">Path planning</span></div></div>
-          <div class="skill-group reveal"><h4>AI and ML</h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">YOLO</span><span class="chip">RAG</span><span class="chip">Genetic algorithms</span></div></div>
+          <div class="skill-group reveal"><h4>AI and ML</h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">YOLO</span><span class="chip">RAG</span><span class="chip">FastMCP</span><span class="chip">FunctionGemma</span><span class="chip">Genetic algorithms</span></div></div>
           <div class="skill-group reveal"><h4>XR and games</h4><div class="chips"><span class="chip">Unity</span><span class="chip">Unreal</span><span class="chip">XR Toolkit</span><span class="chip">AR Foundation</span><span class="chip">Photon</span></div></div>
           <div class="skill-group reveal"><h4>Embedded</h4><div class="chips"><span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip">Raspberry Pi Pico</span><span class="chip">MicroPython</span></div></div>
           <div class="skill-group reveal"><h4>Languages</h4><div class="chips"><span class="chip">Python</span><span class="chip">C#</span><span class="chip">C++</span><span class="chip">C</span><span class="chip">JavaScript</span></div></div>
@@ -137,12 +137,27 @@
       <div class="section-head">
         <div>
           <div class="eyebrow">Selected work</div>
-          <h2>Five projects, each with a live demo or real footage</h2>
+          <h2>Six projects in robotics, AI and VR</h2>
         </div>
         <p>Each page shows what the system actually does, using the real output, footage, or logic behind it.</p>
       </div>
 
       <div class="work-grid">
+        <a class="card featured reveal" href="projects/kamuni-home.html">
+          <div class="card-media home-trace" aria-hidden="true">
+            <div>“Turn on the living room TV.”</div>
+            <code>list_devices()</code>
+            <code>control_device("living-room-tv", "on")</code>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker"><span>Home automation · MCP</span><span>Ongoing</span></div>
+            <h3>Kamuni Home</h3>
+            <p>My Raspberry Pi runs Home Assistant and an inventory dashboard. I built an MCP server for both and fine-tuned FunctionGemma. Its pass rate on 150 simulated commands rose from 19.3% to 86.7%.</p>
+            <div class="chips" style="margin-bottom:16px"><span class="chip">Python</span><span class="chip">FastMCP</span><span class="chip">FunctionGemma 270M</span></div>
+            <span class="card-link">See the Pi setup and benchmark <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </div>
+        </a>
+
         <a class="card featured reveal" href="projects/vr-f1.html">
           <div class="card-media" data-preview>
             <img src="assets/img/f1-cockpit.jpg" alt="Cockpit view of the VR Formula 1 car racing an AI opponent" loading="lazy">
@@ -186,7 +201,7 @@
           <div class="card-media">
             <div class="flow" aria-hidden="true">
               <div class="flow-node">Voice<small>EN · HI · MR</small></div><span class="flow-arrow">→</span>
-              <div class="flow-node">BM25<small>~9k docs</small></div><span class="flow-arrow">→</span>
+              <div class="flow-node">BM25<small>6,379 records</small></div><span class="flow-arrow">→</span>
               <div class="flow-node">Llama 3<small>Ollama</small></div><span class="flow-arrow">→</span>
               <div class="flow-node">Speech<small>gTTS</small></div>
             </div>
@@ -194,7 +209,7 @@
           <div class="card-body">
             <div class="card-kicker"><span>Generative AI · RAG</span><span>2026</span></div>
             <h3>KisanAI: a voice assistant for farmers</h3>
-            <p>Farmers speak in English, Hindi, or Marathi and get spoken advice grounded in about 9,000 agricultural documents.</p>
+            <p>Farmers ask questions in English, Hindi or Marathi. KisanAI searches 6,379 agricultural records and reads the answer aloud in the same language.</p>
             <span class="card-link">Try the language detector <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
           </div>
         </a>

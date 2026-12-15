@@ -10,6 +10,20 @@ window.SK_KNOWLEDGE = [
     answer: "Sujay Kamuni is a Robotics and AI engineer from Mumbai, studying for a B.Tech in Robotics and Artificial Intelligence at KJ Somaiya College of Engineering (expected 2027). He works across autonomous behaviour, computer vision, and VR/AR.",
   },
   {
+    id: "kamuni-home",
+    title: "Kamuni Home",
+    url: "projects/kamuni-home.html",
+    text: "Kamuni Home automation custom MCP Model Context Protocol FastMCP server client Home Assistant Raspberry Pi deployment Docker Compose Tailscale dashboard IoT devices scenes fans purifiers household inventory SQLite QR NFC Python FunctionGemma 270M LLM tool calling function calls validation schemas model fine-tuning finetuning benchmark evaluation simulated commands",
+    answer: "Sujay runs Home Assistant and a Python dashboard on a Raspberry Pi. His MCP server lets an agent look up devices and inventory before proposing changes. The client checks each call against its schema and earlier results. The fine-tuned model is still in simulation.",
+  },
+  {
+    id: "kamuni-results",
+    title: "Kamuni Home benchmark",
+    url: "projects/kamuni-home.html#results",
+    text: "Kamuni Home FunctionGemma 270M benchmark performance accuracy test results pass rate fine-tuning finetuning Qwen3.5 training examples validation simulated commands 150 350",
+    answer: "Sujay fine-tuned FunctionGemma 270M on 15,000 examples. It passed 130 of 150 simulated commands (86.7%), up from 29 (19.3%). It also passed 304 of 350 new commands (86.9%). The tests check tool choice, order and arguments, plus whether the agent finishes.",
+  },
+  {
     id: "f1",
     title: "VR Formula 1 AI",
     url: "projects/vr-f1.html",
@@ -34,8 +48,8 @@ window.SK_KNOWLEDGE = [
     id: "kisan",
     title: "KisanAI",
     url: "projects/kisanai.html",
-    text: "KisanAI Kisan AI agricultural voice assistant farmers India RAG retrieval augmented generation BM25 9000 documents Llama 3 Ollama local LLM English Hindi Marathi multilingual language detection speech to text text to speech gTTS weather Flask Android WebView generative AI",
-    answer: "KisanAI is a voice assistant for Indian farmers. Farmers speak in English, Hindi, or Marathi; a BM25 retriever pulls facts from about 9,000 agricultural documents, and Llama 3 (running locally through Ollama) answers in the farmer's language, read aloud with text-to-speech. This robot uses the same BM25 retrieval method.",
+    text: "KisanAI Kisan AI agricultural voice assistant farmers India RAG retrieval augmented generation BM25 6379 records documents datasets Llama 3 Ollama local LLM English Hindi Marathi multilingual language detection speech to text text to speech gTTS weather Flask Android WebView generative AI",
+    answer: "KisanAI answers farmers’ questions in English, Hindi and Marathi. It searches 6,379 agricultural records with BM25 and sends up to five matches to a local Llama 3 model. The app reads the answer aloud in the farmer’s language.",
   },
   {
     id: "vrats",
